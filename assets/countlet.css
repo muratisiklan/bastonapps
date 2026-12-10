@@ -188,70 +188,28 @@
   color: var(--accent);
 }
 
-/* --- the themes: the same counter, restyled as you pick -------------------- */
+/* --- the phone at the top, which changes theme by itself ------------------- */
 
-[data-app='countlet'] .themes {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  grid-template-areas: 'say phone' 'choose phone';
-  column-gap: clamp(2rem, 6vw, 5rem);
+[data-app='countlet'] .device .over {
+  position: absolute;
+  inset: 0;
 }
 
-[data-app='countlet'] .themes .say {
-  grid-area: say;
-  align-self: end;
+[data-app='countlet'] .wearing {
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
-[data-app='countlet'] .themes .choose {
-  grid-area: choose;
-  min-width: 0;
-}
-
-[data-app='countlet'] .themes .device {
-  --w: 340px;
-  --tilt: 0deg;
-  grid-area: phone;
-  align-self: center;
-  justify-self: center;
-}
-
-[data-app='countlet'] .picker {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-[data-app='countlet'] .picker button {
-  min-height: 3.25rem;
-  padding: 0.5rem 0.75rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px 13px 17px 12px / 13px 16px 12px 17px;
-  background: var(--paper-raised);
-  color: var(--ink);
-  font: 600 1rem/1.2 var(--font-display);
-  cursor: pointer;
-}
-
-[data-app='countlet'] .picker button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-[data-app='countlet'] .picker button[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-[data-app='countlet'] .idea {
-  min-height: 3.2em;
-  margin: 1.5rem 0 0;
+[data-app='countlet'] .wearing p {
+  margin: 0;
+  font: 500 0.9375rem/1.35 var(--font-display);
   color: var(--ink-soft);
-  line-height: 1.6;
 }
 
-[data-app='countlet'] .idea b {
+[data-app='countlet'] .wearing b {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -412,7 +370,6 @@
     min-height: 2.75rem;
   }
 
-  [data-app='countlet'] .themes,
   [data-app='countlet'] .show,
   [data-app='countlet'] .show.flip,
   [data-app='countlet'] .occasions {
@@ -421,30 +378,6 @@
 
   [data-app='countlet'] .show.flip > :first-child {
     order: 0;
-  }
-
-  /* The preview above a row of buttons that scrolls sideways, so a tap and
-     what it changes are on screen together. */
-  [data-app='countlet'] .themes {
-    grid-template-areas: 'say' 'phone' 'choose';
-  }
-
-  [data-app='countlet'] .themes .device {
-    --w: 250px;
-    margin-top: 2rem;
-  }
-
-  [data-app='countlet'] .picker {
-    display: flex;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--sh-gutter));
-    padding: 0.25rem var(--sh-gutter) 0.5rem;
-    scrollbar-width: none;
-  }
-
-  [data-app='countlet'] .picker button {
-    flex: none;
-    padding-inline: 1.1rem;
   }
 }
 

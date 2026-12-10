@@ -52,7 +52,10 @@
             </div>
           </div>
           <div class="visual">
-            <div class="device natural"><div class="glass"><img src="../assets/countlet-theme-sketch.webp" width="660" height="1435" alt="A counter called Together: 2,725 days since June 21, 2019, with the next milestone, 2,750 days, 25 days away." fetchpriority="high" /></div></div>
+            <div class="wearing" id="wearing" hidden>
+              <p><b id="theme-name">Sketchbook</b> <span id="theme-place">Theme 1 of 12</span></p>
+            </div>
+            <div class="device natural"><div class="glass"><img id="screen" src="../assets/countlet-theme-sketch.webp" width="660" height="1435" alt="A counter called Together: 2,725 days since June 21, 2019, with the next milestone, 2,750 days, 25 days away." fetchpriority="high" /></div></div>
           </div>
         </section>
       </div>
@@ -60,31 +63,6 @@
 
     <div class="wrap">
       <main>
-        <section class="sec themes">
-          <div class="say">
-            <h2 class="sec-title">One number, twelve ways to see it</h2>
-            <p class="intro">A theme changes the whole app: the number, the line that fills, even how a big day is celebrated. Try them.</p>
-          </div>
-          <div class="choose">
-            <div class="picker" id="picker" role="group" aria-label="Themes">
-                <button type="button" data-theme="sketch" data-idea="Pen on paper, with hand-drawn boxes and stamps." data-free="1" aria-pressed="false">Sketchbook</button>
-                <button type="button" data-theme="glass" data-idea="Frosted glass over soft colour, with a liquid line." data-free="1" aria-pressed="true">Liquid glass</button>
-                <button type="button" data-theme="soft" data-idea="Rounded type and gentle tints." data-free="0" aria-pressed="false">Soft rounded</button>
-                <button type="button" data-theme="ink" data-idea="Navy ink on cream, like a picture book." data-free="0" aria-pressed="false">Ink &amp; illustration</button>
-                <button type="button" data-theme="swiss" data-idea="A railway timetable: rules, blocks and one red." data-free="0" aria-pressed="false">Swiss timetable</button>
-                <button type="button" data-theme="editorial" data-idea="A magazine page, with a serif and hairlines." data-free="0" aria-pressed="false">Editorial</button>
-                <button type="button" data-theme="daylight" data-idea="The sky through the day, from sunrise to stars." data-free="0" aria-pressed="false">Daylight</button>
-                <button type="button" data-theme="garden" data-idea="Leaves and soft greens. Every counter is a plant." data-free="0" aria-pressed="false">Garden</button>
-                <button type="button" data-theme="clay" data-idea="Puffy, squishy shapes you want to press." data-free="0" aria-pressed="false">Clay</button>
-                <button type="button" data-theme="sumi" data-idea="Brush ink and a red seal, quiet and spare." data-free="0" aria-pressed="false">Sumi</button>
-                <button type="button" data-theme="instrument" data-idea="A precise dial and gauges, with one orange." data-free="0" aria-pressed="false">Instrument</button>
-                <button type="button" data-theme="paper" data-idea="Layers of cut paper with real shadows." data-free="0" aria-pressed="false">Paper cut</button>
-            </div>
-            <p class="idea" id="idea" aria-live="polite"><b>Liquid glass.</b> Frosted glass over soft colour, with a liquid line. Free.</p>
-          </div>
-          <div class="device natural"><div class="glass"><img id="themed" src="../assets/countlet-theme-glass.webp" width="660" height="1435" alt="A counter called Together, at 2,725 days since June 21, 2019, in the Liquid glass theme." loading="lazy" decoding="async" /></div></div>
-        </section>
-
         <section class="sec">
           <h2 class="sec-title">What are you counting?</h2>
           <p class="intro">Start from one of these, each with its own drawing, or name your own.</p>
@@ -258,40 +236,65 @@
         document.getElementById('try').hidden = false;
       })();
 
-      // Picking a theme shows the same counter in it, as the app does.
+      // The phone shows twelve counters in turn, each in another of the app's
+      // themes: the new one is drawn down over the old. It waits while out of
+      // sight, and stays still for anyone who asks for less motion.
       (function () {
-        var picker = document.getElementById('picker');
-        var screen = document.getElementById('themed');
-        var idea = document.getElementById('idea');
-        var wanted;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var THEMES = [["sketch", "Sketchbook"], ["glass", "Liquid glass"], ["swiss", "Swiss timetable"], ["garden", "Garden"], ["ink", "Ink & illustration"], ["daylight", "Daylight"], ["editorial", "Editorial"], ["clay", "Clay"], ["instrument", "Instrument"], ["soft", "Soft rounded"], ["sumi", "Sumi"], ["paper", "Paper cut"]];
+        var HOLD = 1000;
+        var first = document.getElementById('screen');
+        var name = document.getElementById('theme-name');
+        var place = document.getElementById('theme-place');
+        var seen = false;
+        var busy = false;
+        var at = 0;
+        var timer;
+        var next;
 
-        function file(button) {
-          return '../assets/countlet-theme-' + button.dataset.theme + '.webp';
+        function load(index) {
+          var image = new Image();
+          image.alt = '';
+          image.className = 'over';
+          image.src = '../assets/countlet-theme-' + THEMES[index][0] + '.webp';
+          return image.decode().then(function () { return image; }, function () { return null; });
         }
 
-        // Fetched as the pointer arrives, so the tap changes it at once.
-        picker.addEventListener('pointerover', function (event) {
-          var button = event.target.closest('button');
-          if (button) new Image().src = file(button);
-        });
+        // The next picture is fetched while this one is shown, so it's ready.
+        function wait() {
+          clearTimeout(timer);
+          if (!seen || document.hidden || busy) return;
+          next = next || load((at + 1) % THEMES.length);
+          timer = setTimeout(change, HOLD);
+        }
 
-        picker.addEventListener('click', function (event) {
-          var button = event.target.closest('button');
-          if (!button) return;
-          picker.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-          var name = document.createElement('b');
-          name.textContent = button.textContent + '.';
-          idea.replaceChildren(name, ' ' + button.dataset.idea + (button.dataset.free === '1' ? ' Free.' : ' With Premium.'));
-          // Only the last one tapped is shown, however the downloads finish.
-          var next = new Image();
-          wanted = next;
-          next.onload = function () {
-            if (wanted !== next) return;
-            screen.src = next.src;
-            screen.alt = 'A counter called Together, at 2,725 days since June 21, 2019, in the ' + button.textContent + ' theme.';
-          };
-          next.src = file(button);
-        });
+        function change() {
+          busy = true;
+          next.then(function (image) {
+            next = null;
+            at = (at + 1) % THEMES.length;
+            if (!image) return;
+            var old = first.parentNode.querySelectorAll('.over');
+            first.parentNode.append(image);
+            name.textContent = THEMES[at][1];
+            place.textContent = 'Theme ' + (at + 1) + ' of ' + THEMES.length;
+            return image.animate(
+              [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+              { duration: 500, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }
+            ).finished.then(function () { old.forEach(function (o) { o.remove(); }); });
+          }).then(function () {
+            busy = false;
+            wait();
+          });
+        }
+
+        document.addEventListener('visibilitychange', wait);
+        new IntersectionObserver(function (entries) {
+          seen = entries[entries.length - 1].isIntersecting;
+          wait();
+        }, { threshold: 0.25 }).observe(first);
+
+        document.getElementById('wearing').hidden = false;
       })();
     </script>
   </body>
