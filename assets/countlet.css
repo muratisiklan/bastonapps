@@ -188,11 +188,19 @@
   color: var(--accent);
 }
 
-/* --- the phone at the top, which changes theme by itself ------------------- */
+/* --- the phone at the top: Home, turning through the themes ---------------- */
 
-[data-app='countlet'] .device .over {
+[data-app='countlet'] .device .film {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+[data-app='countlet'] .device .film.on {
+  opacity: 1;
 }
 
 [data-app='countlet'] .wearing {

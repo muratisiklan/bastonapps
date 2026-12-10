@@ -55,7 +55,7 @@
             <div class="wearing" id="wearing" hidden>
               <p><b id="theme-name">Sketchbook</b> <span id="theme-place">Theme 1 of 12</span></p>
             </div>
-            <div class="device natural"><div class="glass"><img id="screen" src="../assets/countlet-theme-sketch.webp" width="660" height="1435" alt="A counter called Together: 2,725 days since June 21, 2019, with the next milestone, 2,750 days, 25 days away." fetchpriority="high" /></div></div>
+            <div class="device natural"><div class="glass"><img id="screen" src="../assets/countlet-home-tour.webp" width="660" height="1435" alt="Countlet's Home: today, December 6, in the middle, with the days since listed above it and the days left below." fetchpriority="high" /></div></div>
           </div>
         </section>
       </div>
@@ -236,65 +236,54 @@
         document.getElementById('try').hidden = false;
       })();
 
-      // The phone shows twelve counters in turn, each in another of the app's
-      // themes: the new one is drawn down over the old. It waits while out of
-      // sight, and stays still for anyone who asks for less motion.
+      // The phone shows Home being turned, in each of the app's themes: a film
+      // of the app, over a still of its first moment. The still stays if the
+      // film can't play or if less motion is asked for. It waits out of sight.
       (function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var THEMES = [["sketch", "Sketchbook"], ["glass", "Liquid glass"], ["swiss", "Swiss timetable"], ["garden", "Garden"], ["ink", "Ink & illustration"], ["daylight", "Daylight"], ["editorial", "Editorial"], ["clay", "Clay"], ["instrument", "Instrument"], ["soft", "Soft rounded"], ["sumi", "Sumi"], ["paper", "Paper cut"]];
-        var HOLD = 1000;
-        var first = document.getElementById('screen');
+        var THEMES = ["Sketchbook", "Liquid glass", "Swiss timetable", "Garden", "Ink & illustration", "Daylight", "Editorial", "Clay", "Instrument", "Soft rounded", "Sumi", "Paper cut"];
+        var EACH = 1.5;
+        var still = document.getElementById('screen');
         var name = document.getElementById('theme-name');
         var place = document.getElementById('theme-place');
+        var film = document.createElement('video');
         var seen = false;
-        var busy = false;
         var at = 0;
-        var timer;
-        var next;
 
-        function load(index) {
-          var image = new Image();
-          image.alt = '';
-          image.className = 'over';
-          image.src = '../assets/countlet-theme-' + THEMES[index][0] + '.webp';
-          return image.decode().then(function () { return image; }, function () { return null; });
-        }
+        film.className = 'film';
+        film.muted = film.loop = film.playsInline = true;
+        film.setAttribute('aria-hidden', 'true');
+        film.tabIndex = -1;
+        film.preload = 'auto';
+        film.src = '../assets/countlet-home.mp4';
 
-        // The next picture is fetched while this one is shown, so it's ready.
-        function wait() {
-          clearTimeout(timer);
-          if (!seen || document.hidden || busy) return;
-          next = next || load((at + 1) % THEMES.length);
-          timer = setTimeout(change, HOLD);
-        }
-
-        function change() {
-          busy = true;
-          next.then(function (image) {
-            next = null;
-            at = (at + 1) % THEMES.length;
-            if (!image) return;
-            var old = first.parentNode.querySelectorAll('.over');
-            first.parentNode.append(image);
-            name.textContent = THEMES[at][1];
+        // The label changes as the new theme reaches the middle of the screen.
+        function label() {
+          var now = Math.floor((film.currentTime + 0.5) / EACH) % THEMES.length;
+          if (now !== at) {
+            at = now;
+            name.textContent = THEMES[at];
             place.textContent = 'Theme ' + (at + 1) + ' of ' + THEMES.length;
-            return image.animate(
-              [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-              { duration: 500, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }
-            ).finished.then(function () { old.forEach(function (o) { o.remove(); }); });
-          }).then(function () {
-            busy = false;
-            wait();
-          });
+          }
+          if (!film.paused) requestAnimationFrame(label);
         }
 
-        document.addEventListener('visibilitychange', wait);
+        function run() {
+          if (seen && !document.hidden) film.play().catch(function () {});
+          else film.pause();
+        }
+
+        film.addEventListener('playing', function () {
+          film.classList.add('on');
+          requestAnimationFrame(label);
+        });
+        still.after(film);
+        document.getElementById('wearing').hidden = false;
+        document.addEventListener('visibilitychange', run);
         new IntersectionObserver(function (entries) {
           seen = entries[entries.length - 1].isIntersecting;
-          wait();
-        }, { threshold: 0.25 }).observe(first);
-
-        document.getElementById('wearing').hidden = false;
+          run();
+        }, { threshold: 0.25 }).observe(still);
       })();
     </script>
   </body>
