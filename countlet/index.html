@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://bastonapps.com/assets/countlet-icon.png" />
     <link rel="stylesheet" href="../assets/site.css" />
     <link rel="stylesheet" href="../assets/shell.css" />
-    <link rel="stylesheet" href="../assets/countlet.css" />
+    <link rel="stylesheet" href="../assets/countlet.css?v=4" />
   </head>
   <body>
     <div class="apphero">
@@ -34,7 +34,10 @@
         <section class="apphero-grid">
           <div>
             <img class="app-icon" src="../assets/countlet-icon.png" alt="The Countlet app icon" width="64" height="64" />
-            <h1>Know how many days it's been.</h1>
+            <h1 class="slogan" aria-label="Count up from day one. Count down to what’s next.">
+              <span class="line" aria-hidden="true">Count <span class="slot"><span class="w on">up from</span><span class="w">down to</span></span></span>
+              <span class="line" aria-hidden="true"><span class="slot"><span class="w on"><span class="ph">day one.<svg class="mark" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 40 5, 80 10, 120 6 S 180 4, 197 7"/></svg></span><span class="num"><b>+417</b><small>days since</small></span></span><span class="w"><span class="ph">what’s next.<svg class="mark" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 50 10, 90 5, 130 8 S 182 9, 197 6"/></svg></span><span class="num"><b>−98</b><small>days left</small></span></span></span></span>
+            </h1>
             <p class="lede">
               Since you quit, since you met, since you moved in. Pick the day once and Countlet
               keeps the number. It counts down to the days ahead, too.
@@ -285,6 +288,65 @@
           seen = entries[entries.length - 1].isIntersecting;
           run();
         }, { threshold: 0.25 }).observe(still);
+      })();
+    </script>
+    <script>
+      // The slogan turns like the app's Home wheel: "up from" rises into
+      // place, "down to" drops in, and the number beside the phrase counts
+      // to its day. It rests while the pointer is on it, while the tab is
+      // hidden, and once the top of the page is scrolled away.
+      (function () {
+        var h1 = document.querySelector('.slogan');
+        if (!h1) return;
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var slots = Array.prototype.slice.call(h1.querySelectorAll('.slot'));
+        var nums = h1.querySelectorAll('.num b');
+        var at = 0, held = false, seen = true, raf;
+
+        function count(i) {
+          var b = nums[i], up = i === 0;
+          var from = up ? 380 : 140, to = up ? 417 : 98, t0 = null;
+          cancelAnimationFrame(raf);
+          if (still) { b.textContent = (up ? '+' : '−') + to; return; }
+          function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+            b.textContent = (up ? '+' : '−') + Math.round(from + (to - from) * e);
+            if (p < 1) raf = requestAnimationFrame(step);
+          }
+          raf = requestAnimationFrame(step);
+        }
+
+        function turn() {
+          var to = 1 - at, rising = to === 0;
+          slots.forEach(function (slot, line) {
+            var words = slot.querySelectorAll('.w'), out = words[at], into = words[to];
+            setTimeout(function () {
+              into.style.transition = 'none';
+              into.style.transform = still ? '' : 'rotateX(' + (rising ? -88 : 88) + 'deg)';
+              void into.offsetWidth;
+              into.style.transition = '';
+              into.style.transform = '';
+              out.style.transform = still ? '' : 'rotateX(' + (rising ? 88 : -88) + 'deg)';
+              out.classList.remove('on');
+              into.classList.add('on');
+            }, line * 110);
+          });
+          count(to);
+          at = to;
+        }
+
+        h1.addEventListener('pointerenter', function () { held = true; });
+        h1.addEventListener('pointerleave', function () { held = false; });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            seen = entries[entries.length - 1].isIntersecting;
+          }).observe(h1);
+        }
+        count(0);
+        setInterval(function () {
+          if (!held && seen && !document.hidden) turn();
+        }, 5000);
       })();
     </script>
   </body>

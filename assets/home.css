@@ -15,6 +15,12 @@
 }
 
 @font-face {
+  font-family: 'Shantell Sans';
+  font-display: swap;
+  src: url('shantell-sans.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Patrick Hand';
   font-display: swap;
   src: url('patrick-hand.ttf') format('truetype');
@@ -1213,6 +1219,59 @@ html {
 }
 
 .tag--massframe .dot[aria-pressed='true'] {
+  background: var(--tag-accent);
+  color: #fff;
+}
+
+/* Countlet's and Speedometer Lite's screenshots leave out the Dynamic Island. */
+.tag--countlet .shots::before,
+.tag--speedometer .shots::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: 1.6%;
+  left: 34.4%;
+  width: 31.2%;
+  height: 4.2%;
+  border-radius: 99px;
+  background: #000;
+  pointer-events: none;
+}
+
+/* ---- Countlet: Sketchbook paper, blue ink ---- */
+.tag--countlet {
+  --tag-bg: #fbf8f1;
+  --tag-ink: #1f2430;
+  --tag-soft: #4b5060;
+  --tag-rule: rgba(31, 36, 48, 0.18);
+  --tag-accent: #1f4fd8;
+  --tag-on-tint: #fff;
+  --phone-frame: #1f2430;
+  --metal: var(--ti-natural);
+  --metal-btn: var(--ti-natural-btn);
+  --tilt: 1.5deg;
+  background-image: repeating-linear-gradient(transparent 0 31px, rgba(31, 79, 216, 0.09) 31px 32px);
+  border: 2px solid #1f2430;
+}
+
+.tag--countlet h2 {
+  font-family: 'Shantell Sans', var(--display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tag--countlet .dots {
+  border: 1.5px solid #1f2430;
+  background: #fbf8f1;
+}
+
+.tag--countlet .dot {
+  font-family: 'Shantell Sans', var(--display);
+  font-size: 14px;
+  padding: 2px 11px;
+}
+
+.tag--countlet .dot[aria-pressed='true'] {
   background: var(--tag-accent);
   color: #fff;
 }

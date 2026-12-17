@@ -224,6 +224,9 @@
 
 .device .glass {
   position: relative;
+  /* The screen, not the screen and its bezel, has the screenshot's shape,
+     so nothing is cut off at the sides. */
+  box-sizing: content-box;
   aspect-ratio: 720 / 1565;
   border: var(--bezel) solid #000;
   border-radius: calc(var(--corner) - var(--band));
