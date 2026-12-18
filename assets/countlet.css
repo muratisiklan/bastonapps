@@ -456,22 +456,6 @@
 }
 
 @media (max-width: 860px) {
-  /* Countlet first, as the menu is wider than a phone; and links
-     tall enough for a thumb. */
-  [data-app='countlet'] .sitebar nav a[href*='countlet'] {
-    order: -1;
-  }
-
-  [data-app='countlet'] .sitebar a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
-  [data-app='countlet'] .sitebar {
-    gap: 0;
-  }
-
   [data-app='countlet'] .sitefoot ul {
     gap: 0;
   }

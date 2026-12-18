@@ -17,6 +17,9 @@
   --sh-raised: var(--paper-raised, #fffbf6);
   --sh-line: var(--hairline, rgba(36, 31, 28, 0.12));
   --sh-display: var(--font-display, 'Futura', 'Futura PT', 'Jost', 'Century Gothic', sans-serif);
+  /* The top bar's own font, the home page's: the same on every page, so the
+     links stay put when you move between apps. Not the app's --font-display. */
+  --sh-bar: 'Jost', 'Futura', 'Futura PT', 'Century Gothic', sans-serif;
   --sh-body: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
   --sh-gutter: var(--gutter, clamp(1.25rem, 5vw, 2.5rem));
   --sh-brass: #c08a3e;
@@ -42,8 +45,9 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding-block: 1.4rem;
-  font-family: var(--sh-display);
+  font-family: var(--sh-bar);
   font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .sitebar .brand {
@@ -903,6 +907,22 @@
 
   .sitebar .sep {
     display: none;
+  }
+
+  /* Links tall enough for a thumb, in the same order on every page; a script
+     after the header scrolls the current app into view. */
+  .sitebar {
+    gap: 0;
+  }
+
+  .sitebar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .sitebar nav .gift {
+    min-height: 0;
   }
 
   .sitefoot {
