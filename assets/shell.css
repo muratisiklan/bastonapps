@@ -48,6 +48,10 @@
   font-family: var(--sh-bar);
   font-size: 0.9375rem;
   line-height: 1.5;
+  /* Above anything a hero draws past its box: Speedometer Lite's dial and
+     glow reach up over the bar and used to take its clicks. */
+  position: relative;
+  z-index: 10;
 }
 
 .sitebar .brand {
@@ -469,9 +473,11 @@
   inset: -25% -45%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
   transition: background 0.4s;
+  pointer-events: none;
 }
 
 .dial {
+  pointer-events: none;
   position: absolute;
   z-index: -1;
   width: 190%;
