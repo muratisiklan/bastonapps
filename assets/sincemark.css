@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
-   Countlet — the app's Sketchbook theme, on the web.
+   Sincemark — the app's Sketchbook theme, on the web.
 
-   Loaded last on Countlet's pages only, and every rule is scoped to
-   [data-app='countlet'], so the house style the other apps wear is untouched.
+   Loaded last on Sincemark's pages only, and every rule is scoped to
+   [data-app='sincemark'], so the house style the other apps wear is untouched.
 
    Colours and type are the app's own: paper, ink and one blue, Shantell Sans
    for titles and numbers. Long text stays in the house body face.
@@ -18,7 +18,7 @@
   src: url('shantell-sans.woff2') format('woff2');
 }
 
-[data-app='countlet'] {
+[data-app='sincemark'] {
   --paper: #fbf8f1;
   --paper-raised: #ffffff;
   --ink: #1f2430;
@@ -35,20 +35,20 @@
   --hero-quiet: var(--muted);
 }
 
-[data-app='countlet'] body {
+[data-app='sincemark'] body {
   background-color: var(--paper);
   background-image: radial-gradient(rgba(31, 36, 48, 0.13) 1px, transparent 1.3px);
   background-size: 22px 22px;
   color: var(--ink);
 }
 
-[data-app='countlet'] h1,
-[data-app='countlet'] .sec-title {
+[data-app='sincemark'] h1,
+[data-app='sincemark'] .sec-title {
   font-weight: 700;
   text-wrap: balance;
 }
 
-[data-app='countlet'] .apphero h1 {
+[data-app='sincemark'] .apphero h1 {
   font-size: clamp(3rem, 6.4vw, 5.75rem);
   line-height: 1;
   max-width: 10ch;
@@ -57,25 +57,25 @@
 /* The slogan: one half at a time, turning like the app's Home wheel. The
    place gets the blue marker, drawn as a stroke, and the number beside it
    counts to its day. */
-[data-app='countlet'] .apphero h1.slogan {
+[data-app='sincemark'] .apphero h1.slogan {
   font-size: clamp(2.8rem, 5.6vw, 5rem);
   line-height: 1.08;
   max-width: none;
 }
 
-[data-app='countlet'] .slogan .line {
+[data-app='sincemark'] .slogan .line {
   display: block;
   white-space: nowrap;
 }
 
-[data-app='countlet'] .slogan .slot {
+[data-app='sincemark'] .slogan .slot {
   display: inline-grid;
   vertical-align: bottom;
   justify-items: start;
   perspective: 700px;
 }
 
-[data-app='countlet'] .slogan .w {
+[data-app='sincemark'] .slogan .w {
   grid-area: 1 / 1;
   white-space: nowrap;
   opacity: 0;
@@ -84,16 +84,16 @@
   transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.45s ease;
 }
 
-[data-app='countlet'] .slogan .w.on {
+[data-app='sincemark'] .slogan .w.on {
   opacity: 1;
   transform: none;
 }
 
-[data-app='countlet'] .slogan .ph {
+[data-app='sincemark'] .slogan .ph {
   position: relative;
 }
 
-[data-app='countlet'] .slogan .mark {
+[data-app='sincemark'] .slogan .mark {
   position: absolute;
   left: -2%;
   bottom: -0.06em;
@@ -103,7 +103,7 @@
   pointer-events: none;
 }
 
-[data-app='countlet'] .slogan .mark path {
+[data-app='sincemark'] .slogan .mark path {
   fill: none;
   stroke: var(--accent);
   stroke-width: 4;
@@ -113,12 +113,12 @@
   transition: stroke-dashoffset 0.25s ease;
 }
 
-[data-app='countlet'] .slogan .w.on .mark path {
+[data-app='sincemark'] .slogan .w.on .mark path {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.6s cubic-bezier(0.6, 0, 0.3, 1) 0.45s;
 }
 
-[data-app='countlet'] .slogan .num {
+[data-app='sincemark'] .slogan .num {
   display: inline-grid;
   justify-items: start;
   vertical-align: top;
@@ -127,13 +127,13 @@
   line-height: 1;
 }
 
-[data-app='countlet'] .slogan .num b {
+[data-app='sincemark'] .slogan .num b {
   font-size: 0.42em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-[data-app='countlet'] .slogan .num small {
+[data-app='sincemark'] .slogan .num small {
   margin-top: 0.4em;
   font-size: 0.16em;
   font-weight: 600;
@@ -141,37 +141,37 @@
 }
 
 @media (max-width: 600px) {
-  [data-app='countlet'] .apphero h1.slogan {
+  [data-app='sincemark'] .apphero h1.slogan {
     font-size: 8.6vw;
   }
 
   /* Too small to read at this size; the sign says since or left. */
-  [data-app='countlet'] .slogan .num small {
+  [data-app='sincemark'] .slogan .num small {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-app='countlet'] .slogan .w {
+  [data-app='sincemark'] .slogan .w {
     transition: opacity 0.8s ease;
     transform: none !important;
   }
 }
 
-[data-app='countlet'] .app-icon {
+[data-app='sincemark'] .app-icon {
   border: 1px solid var(--hairline);
 }
 
 /* A box drawn by hand: corners of different sizes, and a second, fainter
    stroke a hair off the first. */
-[data-app='countlet'] .drawn {
+[data-app='sincemark'] .drawn {
   position: relative;
   background: var(--paper-raised);
   border: 2px solid var(--ink);
   border-radius: 22px 17px 24px 15px / 16px 23px 15px 22px;
 }
 
-[data-app='countlet'] .drawn::after {
+[data-app='sincemark'] .drawn::after {
   content: '';
   position: absolute;
   inset: -4px -3px -3px -4px;
@@ -183,7 +183,7 @@
 }
 
 /* The page counts: pick a day, read the number, as in the app. */
-[data-app='countlet'] .try {
+[data-app='sincemark'] .try {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -193,17 +193,17 @@
   padding: 1.25rem 1.5rem;
 }
 
-[data-app='countlet'] .try[hidden] {
+[data-app='sincemark'] .try[hidden] {
   display: none;
 }
 
-[data-app='countlet'] .try label {
+[data-app='sincemark'] .try label {
   display: block;
   margin-bottom: 0.5rem;
   font: 600 1.125rem/1.3 var(--font-display);
 }
 
-[data-app='countlet'] .try input {
+[data-app='sincemark'] .try input {
   width: 100%;
   max-width: 13rem;
   min-height: 2.75rem;
@@ -215,14 +215,14 @@
   font: 500 1rem/1.2 var(--font-display);
 }
 
-[data-app='countlet'] .try output {
+[data-app='sincemark'] .try output {
   min-width: 8.5rem;
   text-align: center;
   font: 500 1rem/1.3 var(--font-display);
   color: var(--ink-soft);
 }
 
-[data-app='countlet'] .try output b {
+[data-app='sincemark'] .try output b {
   display: block;
   font-size: 4rem;
   font-weight: 400;
@@ -231,35 +231,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-[data-app='countlet'] .soon {
+[data-app='sincemark'] .soon {
   font: 600 1.125rem/1.3 var(--font-display);
 }
 
-[data-app='countlet'] .apphero .cta-row {
+[data-app='sincemark'] .apphero .cta-row {
   gap: 0.35rem 1.25rem;
 }
 
-[data-app='countlet'] .closer-band {
+[data-app='sincemark'] .closer-band {
   border-top: 1px solid var(--hairline);
 }
 
-[data-app='countlet'] .doc {
+[data-app='sincemark'] .doc {
   background: var(--paper);
 }
 
 @media (max-width: 30rem) {
-  [data-app='countlet'] .try {
+  [data-app='sincemark'] .try {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-app='countlet'] .try output {
+  [data-app='sincemark'] .try output {
     text-align: left;
   }
 }
 
 /* Every screen here is from an iPhone with a Dynamic Island, which screenshots
    leave out. */
-[data-app='countlet'] .device .glass::before {
+[data-app='sincemark'] .device .glass::before {
   content: '';
   position: absolute;
   z-index: 1;
@@ -271,12 +271,12 @@
   background: #000;
 }
 
-[data-app='countlet'] .sec {
+[data-app='sincemark'] .sec {
   border-top: 0;
   padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
-[data-app='countlet'] .intro {
+[data-app='sincemark'] .intro {
   margin: 1.1rem 0 0;
   max-width: 34rem;
   font-size: 1.1875rem;
@@ -285,7 +285,7 @@
   color: var(--ink-soft);
 }
 
-[data-app='countlet'] .with {
+[data-app='sincemark'] .with {
   display: block;
   margin-top: 1rem;
   font: 600 1rem/1.3 var(--font-display);
@@ -294,7 +294,7 @@
 
 /* --- the phone at the top: Home, turning through the themes ---------------- */
 
-[data-app='countlet'] .device .film {
+[data-app='sincemark'] .device .film {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -303,22 +303,22 @@
   opacity: 0;
 }
 
-[data-app='countlet'] .device .film.on {
+[data-app='sincemark'] .device .film.on {
   opacity: 1;
 }
 
-[data-app='countlet'] .wearing {
+[data-app='sincemark'] .wearing {
   margin-bottom: 1.5rem;
   text-align: center;
 }
 
-[data-app='countlet'] .wearing p {
+[data-app='sincemark'] .wearing p {
   margin: 0;
   font: 500 0.9375rem/1.35 var(--font-display);
   color: var(--ink-soft);
 }
 
-[data-app='countlet'] .wearing b {
+[data-app='sincemark'] .wearing b {
   display: block;
   font-size: 1.1875rem;
   font-weight: 600;
@@ -327,19 +327,19 @@
 
 /* --- what people count ----------------------------------------------------- */
 
-[data-app='countlet'] .occasions {
+[data-app='sincemark'] .occasions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 6vw, 5rem);
   margin-top: 2.5rem;
 }
 
-[data-app='countlet'] .occasions h3 {
+[data-app='sincemark'] .occasions h3 {
   margin: 0 0 1rem;
   font: 600 1.375rem/1.2 var(--font-display);
 }
 
-[data-app='countlet'] .occasions ul {
+[data-app='sincemark'] .occasions ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 1.5rem;
@@ -348,7 +348,7 @@
   list-style: none;
 }
 
-[data-app='countlet'] .occasions li {
+[data-app='sincemark'] .occasions li {
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -357,7 +357,7 @@
   font: 500 1.0625rem/1.2 var(--font-display);
 }
 
-[data-app='countlet'] .occasions svg {
+[data-app='sincemark'] .occasions svg {
   flex: none;
   width: 40px;
   height: 40px;
@@ -368,49 +368,49 @@
   stroke-linejoin: round;
 }
 
-[data-app='countlet'] .occasions svg .a {
+[data-app='sincemark'] .occasions svg .a {
   stroke: var(--accent);
 }
 
-[data-app='countlet'] .occasions svg circle {
+[data-app='sincemark'] .occasions svg circle {
   fill: var(--accent);
   stroke: none;
 }
 
 /* --- words beside a picture, changing sides ------------------------------- */
 
-[data-app='countlet'] .show {
+[data-app='sincemark'] .show {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
 }
 
-[data-app='countlet'] .show.flip > :first-child {
+[data-app='sincemark'] .show.flip > :first-child {
   order: 2;
 }
 
-[data-app='countlet'] .show.flip {
+[data-app='sincemark'] .show.flip {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 }
 
-[data-app='countlet'] .pair {
+[data-app='sincemark'] .pair {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: clamp(1rem, 3vw, 2.25rem);
 }
 
-[data-app='countlet'] .pair .device {
+[data-app='sincemark'] .pair .device {
   --w: 270px;
   --tilt: 0deg;
 }
 
-[data-app='countlet'] .pair .device + .device {
+[data-app='sincemark'] .pair .device + .device {
   margin-top: 3rem;
 }
 
-[data-app='countlet'] .widgets {
+[data-app='sincemark'] .widgets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
@@ -418,7 +418,7 @@
   margin-inline: auto;
 }
 
-[data-app='countlet'] .widgets img {
+[data-app='sincemark'] .widgets img {
   display: block;
   width: 100%;
   height: 100%;
@@ -426,68 +426,68 @@
   box-shadow: 0 10px 24px -12px rgba(31, 36, 48, 0.35), 0 0 0 1px rgba(31, 36, 48, 0.06);
 }
 
-[data-app='countlet'] .widgets .wide {
+[data-app='sincemark'] .widgets .wide {
   grid-column: span 2;
 }
 
 /* --- questions -------------------------------------------------------------- */
 
-[data-app='countlet'] .ask details {
+[data-app='sincemark'] .ask details {
   border-bottom: 1.5px dashed #b9b3a5;
 }
 
-[data-app='countlet'] .ask summary {
+[data-app='sincemark'] .ask summary {
   padding-block: 1.1rem;
   font: 600 1.1875rem/1.35 var(--font-display);
   cursor: pointer;
 }
 
-[data-app='countlet'] .ask details p {
+[data-app='sincemark'] .ask details p {
   margin: 0 0 1.35rem;
   max-width: 40rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
-[data-app='countlet'] .closer p {
+[data-app='sincemark'] .closer p {
   max-width: 36rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
 @media (max-width: 860px) {
-  [data-app='countlet'] .sitefoot ul {
+  [data-app='sincemark'] .sitefoot ul {
     gap: 0;
   }
 
-  [data-app='countlet'] .sitefoot a {
+  [data-app='sincemark'] .sitefoot a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
   }
 
-  [data-app='countlet'] .show,
-  [data-app='countlet'] .show.flip,
-  [data-app='countlet'] .occasions {
+  [data-app='sincemark'] .show,
+  [data-app='sincemark'] .show.flip,
+  [data-app='sincemark'] .occasions {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-app='countlet'] .show.flip > :first-child {
+  [data-app='sincemark'] .show.flip > :first-child {
     order: 0;
   }
 }
 
 @media (max-width: 30rem) {
-  [data-app='countlet'] .occasions ul {
+  [data-app='sincemark'] .occasions ul {
     column-gap: 1rem;
   }
 
-  [data-app='countlet'] .occasions li {
+  [data-app='sincemark'] .occasions li {
     gap: 0.6rem;
     font-size: 1rem;
   }
 
-  [data-app='countlet'] .occasions svg {
+  [data-app='sincemark'] .occasions svg {
     width: 34px;
     height: 34px;
   }

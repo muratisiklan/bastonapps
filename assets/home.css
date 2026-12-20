@@ -1223,8 +1223,8 @@ html {
   color: #fff;
 }
 
-/* Countlet's and Speedometer Lite's screenshots leave out the Dynamic Island. */
-.tag--countlet .shots::before,
+/* Sincemark's and Speedometer Lite's screenshots leave out the Dynamic Island. */
+.tag--sincemark .shots::before,
 .tag--speedometer .shots::before {
   content: '';
   position: absolute;
@@ -1238,8 +1238,8 @@ html {
   pointer-events: none;
 }
 
-/* ---- Countlet: Sketchbook paper, blue ink ---- */
-.tag--countlet {
+/* ---- Sincemark: Sketchbook paper, blue ink ---- */
+.tag--sincemark {
   --tag-bg: #fbf8f1;
   --tag-ink: #1f2430;
   --tag-soft: #4b5060;
@@ -1254,24 +1254,24 @@ html {
   border: 2px solid #1f2430;
 }
 
-.tag--countlet h2 {
+.tag--sincemark h2 {
   font-family: 'Shantell Sans', var(--display);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.tag--countlet .dots {
+.tag--sincemark .dots {
   border: 1.5px solid #1f2430;
   background: #fbf8f1;
 }
 
-.tag--countlet .dot {
+.tag--sincemark .dot {
   font-family: 'Shantell Sans', var(--display);
   font-size: 14px;
   padding: 2px 11px;
 }
 
-.tag--countlet .dot[aria-pressed='true'] {
+.tag--sincemark .dot[aria-pressed='true'] {
   background: var(--tag-accent);
   color: #fff;
 }
