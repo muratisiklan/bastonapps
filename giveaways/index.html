@@ -265,7 +265,7 @@
         var root = document.documentElement, page = document.querySelector('.page');
         var left = Math.ceil((new Date(page.dataset.until + 'T23:59:59') - new Date()) / 864e5);
         page.classList.toggle('is-over', left <= 0);
-        document.querySelector('.left').textContent = left <= 0 ? ' (ended)' : left === 1 ? ' (last day)' : ' (' + left + ' days left)';
+        document.querySelector('.left').textContent = left <= 0 ? ' (ended)' : '';
         document.querySelector('.fine a').addEventListener('click', function () { document.getElementById('terms').open = true; });
         // The home page's motion: tags swing in, the bar settles, brass runs down the cane.
         if ('IntersectionObserver' in window) {
