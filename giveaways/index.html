@@ -35,7 +35,7 @@
       .tag .tag-line { margin-top: 18px; font-size: 18px; max-width: 27em; }
       .was { margin: 28px 0 0; display: flex; align-items: center; gap: 16px; }
       .was s { font: 500 40px/1.1 var(--display); text-decoration: line-through var(--tint) 4px; }
-      .was .sticker { margin: 0; font-size: 16px; }
+      .was .save { margin: 0; font-size: 16px; }
       .now { margin: 2px 0 0; display: flex; align-items: center; gap: 22px; color: var(--tag-soft); font-size: 16px; line-height: 1.4; }
       .now b { font: 600 96px/1.05 var(--display); letter-spacing: -0.03em; color: var(--tint); }
       .now strong { display: block; font: 600 26px/1.2 var(--display); color: var(--tag-ink); }
@@ -72,7 +72,7 @@
         .tag .tag-line { margin-top: 14px; font-size: 16px; line-height: 1.45; }
         .was { margin-top: 18px; gap: 12px; }
         .was s { font-size: 32px; text-decoration-thickness: 3px; }
-        .was .sticker { margin: 0; font-size: 15px; }
+        .was .save { margin: 0; font-size: 15px; }
         .now { gap: 14px; font-size: 15px; line-height: 1.3; }
         .now b { font-size: 62px; }
         .now strong { font-size: 19px; }
@@ -82,6 +82,63 @@
         .peek { height: 210px; width: 100%; padding: 8px 0 0; display: flex; justify-content: center; border-radius: 0; }
         .peek .phone { --w: 230px; flex: none; height: fit-content; }
         .small > div { grid-template-columns: 1fr; }
+      }
+      /* Each card in its app's own world: its light, its button, its numbers. */
+      .scene { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; pointer-events: none; }
+      .scene svg { position: absolute; fill: none; stroke-linecap: round; overflow: visible; }
+      .tag > .offer, .tag > .peek { position: relative; z-index: 1; }
+      .tag::before, .tag::after { z-index: 2; }
+      .redeem { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; transition: transform .2s, filter .2s; }
+      .redeem:hover { transform: translateY(-2px); filter: brightness(1.06); }
+      .redeem svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; flex: none; }
+      .was .save { font: 600 18px/1.2 var(--display); white-space: nowrap; }
+
+      /* Sincemark: pen on paper, a button drawn twice round like the app's own. */
+      .tag--sincemark .scene .sketch { right: 0; top: 34px; width: 420px; stroke: rgba(31, 79, 216, .2); stroke-width: 3; }
+      .tag--sincemark .was s { text-decoration-color: #1f2430; }
+      .tag--sincemark .was .save { font-family: 'Shantell Sans', var(--display); color: #1f4fd8; transform: rotate(-2deg); }
+      .tag--sincemark .redeem { position: relative; padding: 14px 30px; background: #1f4fd8; color: #fff; font-family: 'Shantell Sans', var(--display); font-weight: 600; border-radius: 18px 14px 20px 13px / 14px 20px 13px 18px; box-shadow: 0 0 0 2px #1f2430; }
+      .tag--sincemark .redeem::after { content: ''; position: absolute; inset: -5px -4px -3px -6px; border: 1.5px solid #1f2430; border-radius: 15px 22px 14px 21px / 20px 13px 21px 15px; transform: rotate(-.6deg); pointer-events: none; }
+
+      /* Karaoke Mic: warm light on a dark stage; the button is the app's Live pill. */
+      .tag--karaoke { --brass-lit: #f0cf94; background: #1a1310; }
+      .tag--karaoke .scene { background: radial-gradient(60% 90% at 82% 62%, rgba(224, 160, 78, .42), rgba(224, 160, 78, 0) 70%); }
+      .tag--karaoke .beam { position: absolute; top: -12%; right: 6%; width: 420px; height: 125%; background: linear-gradient(rgba(255, 224, 168, .26), transparent 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(16px); transform: rotate(11deg); transform-origin: 50% 0; }
+      .tag--karaoke .b2 { right: 0; transform: rotate(-13deg); opacity: .6; }
+      .tag--karaoke .waves { right: -36px; bottom: -40px; width: 480px; stroke: #e0a04e; stroke-width: 1.5; opacity: .5; }
+      .tag--karaoke .was s { color: #e6d8c3; text-decoration-color: #e0a04e; }
+      .tag--karaoke .now b { color: var(--brass-lit); font-weight: 500; }
+      .tag--karaoke .was .save { color: var(--brass-lit); }
+      .tag--karaoke .redeem { padding: 14px 32px 14px 26px; border-radius: 999px; background: linear-gradient(#e9b75c, #cf9330); color: #241709; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 30px -8px rgba(224, 160, 78, .6); }
+
+      /* Speedometer Lite: the dash at night; leaning numerals, a lit key. */
+      .tag--speedometer { background: linear-gradient(120deg, #0a0f20 30%, #0d1a33); }
+      .tag--speedometer .scene { background: radial-gradient(46% 70% at 82% 60%, rgba(34, 211, 238, .22), rgba(34, 211, 238, 0) 75%); }
+      .tag--speedometer .gauge { right: -46px; top: 30px; width: 500px; stroke: #22d3ee; opacity: .6; }
+      .tag--speedometer .was s { color: #cdd8ec; text-decoration-color: #22d3ee; font-style: italic; }
+      .tag--speedometer .now b { color: #f2f6ff; font-style: italic; font-weight: 700; text-shadow: 0 0 34px rgba(34, 211, 238, .55); padding-right: .06em; }
+      .tag--speedometer .was .save { color: #5fe0f3; font-style: italic; }
+      .tag--speedometer .redeem { padding: 14px 28px 14px 24px; border-radius: 14px; background: rgba(34, 211, 238, .12); color: #a5f0fb; border: 1.5px solid #22d3ee; box-shadow: 0 0 26px -4px rgba(34, 211, 238, .55), inset 0 0 18px -6px rgba(34, 211, 238, .5); }
+      .tag--karaoke .open, .tag--speedometer .open { background-image: linear-gradient(var(--tag-soft), var(--tag-soft)); }
+      .now { flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin-top: 4px; }
+      .now b, .now strong { font: 600 92px/1.02 var(--display); letter-spacing: -0.03em; }
+      .tag--karaoke .now strong { font-weight: 500; }
+      .tag--speedometer .now strong { font-style: italic; font-weight: 700; }
+      .once { margin: 10px 0 0; font-size: 18px; color: var(--tag-ink); }
+      .once b { font-weight: 600; }
+      .adds { margin-top: 4px; color: var(--tag-soft); }
+      @media (max-width: 1080px) { .now b, .now strong { font-size: 68px; } }
+      @media (max-width: 860px) {
+        .now b, .now strong { font-size: 60px; line-height: .98; }
+        .once { font-size: 16px; margin-top: 8px; }
+        .scene { border-radius: 20px; }
+        .was .save { font-size: 16px; }
+        .tag--sincemark .scene .sketch { top: auto; bottom: -190px; right: -30px; width: 380px; }
+        .tag--karaoke .scene { background: radial-gradient(90% 40% at 50% 88%, rgba(224, 160, 78, .45), rgba(224, 160, 78, 0) 75%); }
+        .tag--karaoke .beam { top: 48%; height: 60%; width: 300px; right: 6%; opacity: .7; } .tag--karaoke .b2 { display: none; } .tag--karaoke .b1 { transform: none; }
+        .tag--karaoke .waves { right: -45px; bottom: -190px; width: 420px; }
+        .tag--speedometer .scene { background: radial-gradient(90% 36% at 50% 88%, rgba(34, 211, 238, .26), rgba(34, 211, 238, 0) 75%); }
+        .tag--speedometer .gauge { top: auto; right: -45px; bottom: -190px; width: 420px; }
       }
     </style>
   </head>
@@ -107,55 +164,61 @@
         </section>
         <ul class="tags">
           <li class="tag tag--sincemark">
+            <div class="scene" aria-hidden="true"><svg class="sketch" viewBox="0 0 400 400"><path d="M62 206C58 96 150 40 232 52c92 12 136 92 118 172-18 82-96 128-176 114C92 324 60 268 66 188M84 120C130 58 226 34 292 82"/></svg></div>
             <div class="offer">
               <div class="tag-head">
                 <img class="tag-icon" src="../assets/sincemark-icon.png" width="512" height="512" alt="" />
                 <h2><a href="../sincemark/">Sincemark</a></h2>
               </div>
               <p class="tag-line">Counts the days since something happened, and the days left until the next thing.</p>
-              <p class="was"><span class="sr-only">Regular price</span> <s>$19.99</s> <span class="sticker">You save $19.99</span></p>
-              <p class="now"><b>Free</b> <span><strong>Lifetime Premium</strong> No subscription</span></p>
+              <p class="was"><span class="sr-only">Regular price</span> <s>$19.99</s> <span class="save">You save $19.99</span></p>
+              <p class="now"><b>Free</b> <strong>lifetime</strong></p>
+              <p class="once"><b>Premium</b>, no subscription</p>
               <p class="adds">All twelve themes, every widget and habit stats. Needs iOS 26 or later.</p>
               <div class="actions">
-                <a class="giveaway-tag redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6848000330&amp;code=SINCEMARK2027"><span class="giveaway-hole" aria-hidden="true"></span>Redeem for free</a>
+                <a class="redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6848000330&amp;code=SINCEMARK2027">Redeem for free</a>
                 <a class="open" href="https://apps.apple.com/app/id6848000330">Get the app</a>
               </div>
             </div>
-            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/sincemark-home.webp" width="660" height="1435" alt="Sincemark's Home: days since above today, days left below" decoding="async" /></div></div></div>
+            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/sincemark-home.webp" width="660" height="1435" alt="Sincemark's Home: days since above today, days left below" /></div></div></div>
           </li>
           <li class="tag tag--karaoke">
+            <div class="scene" aria-hidden="true"><i class="beam b1"></i><i class="beam b2"></i><svg class="waves" viewBox="0 0 400 400"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="155"/><circle cx="200" cy="200" r="192"/></svg></div>
             <div class="offer">
               <div class="tag-head">
                 <img class="tag-icon" src="../assets/karaoke-mic-icon.png" width="512" height="512" alt="" />
                 <h2><a href="../karaoke-mic/">Karaoke Mic</a></h2>
               </div>
               <p class="tag-line">Turns your iPhone into a microphone for any Bluetooth speaker.</p>
-              <p class="was"><span class="sr-only">Regular price</span> <s>$17.99</s> <span class="sticker">You save $16</span></p>
-              <p class="now"><b>$1.99</b> <span><strong>Lifetime Premium</strong> Pay once, no subscription</span></p>
+              <p class="was"><span class="sr-only">Regular price</span> <s>$17.99</s> <span class="save">You save $16</span></p>
+              <p class="now"><b>$1.99</b> <strong>lifetime</strong></p>
+              <p class="once"><b>Premium</b>, pay once, no subscription</p>
               <p class="adds">All eleven voices, no ads.</p>
               <div class="actions">
-                <a class="giveaway-tag redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6796284317&amp;code=KARAOKE2027"><span class="giveaway-hole" aria-hidden="true"></span>Redeem for $1.99</a>
+                <a class="redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6796284317&amp;code=KARAOKE2027"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>Redeem for $1.99</a>
                 <a class="open" href="https://apps.apple.com/app/id6796284317">Get the app</a>
               </div>
             </div>
-            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/karaoke-mic-stage.jpg" width="720" height="1520" alt="Karaoke Mic's main screen, with the microphone and the voices" decoding="async" /></div></div></div>
+            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/karaoke-mic-stage.jpg" width="720" height="1520" alt="Karaoke Mic's main screen, with the microphone and the voices" /></div></div></div>
           </li>
           <li class="tag tag--speedometer">
+            <div class="scene" aria-hidden="true"><svg class="gauge" viewBox="0 0 400 400"><path d="M69.9 330.1L93.9 306.1" stroke-width="4" opacity="1"/><path d="M60.1 319.5L70.7 310.4" stroke-width="2" opacity="1"/><path d="M51.1 308.2L62.5 299.9" stroke-width="2" opacity="1"/><path d="M43.1 296.1L55.1 288.8" stroke-width="2" opacity="1"/><path d="M36.1 283.5L48.5 277.2" stroke-width="2" opacity="1"/><path d="M30.0 270.4L50.3 262.0" stroke-width="2" opacity="1"/><path d="M25.0 256.9L38.3 252.5" stroke-width="2" opacity="1"/><path d="M21.1 243.0L34.7 239.7" stroke-width="2" opacity="1"/><path d="M18.3 228.8L32.1 226.6" stroke-width="2" opacity="1"/><path d="M16.6 214.4L30.5 213.3" stroke-width="2" opacity="1"/><path d="M16.0 200.0L50.0 200.0" stroke-width="4" opacity="1"/><path d="M16.6 185.6L30.5 186.7" stroke-width="2" opacity="1"/><path d="M18.3 171.2L32.1 173.4" stroke-width="2" opacity="1"/><path d="M21.1 157.0L34.7 160.3" stroke-width="2" opacity="1"/><path d="M25.0 143.1L38.3 147.5" stroke-width="2" opacity="1"/><path d="M30.0 129.6L50.3 138.0" stroke-width="2" opacity="1"/><path d="M36.1 116.5L48.5 122.8" stroke-width="2" opacity="1"/><path d="M43.1 103.9L55.1 111.2" stroke-width="2" opacity="1"/><path d="M51.1 91.8L62.5 100.1" stroke-width="2" opacity="1"/><path d="M60.1 80.5L70.7 89.6" stroke-width="2" opacity="1"/><path d="M69.9 69.9L93.9 93.9" stroke-width="4" opacity="1"/><path d="M80.5 60.1L89.6 70.7" stroke-width="2" opacity="1"/><path d="M91.8 51.1L100.1 62.5" stroke-width="2" opacity="1"/><path d="M103.9 43.1L111.2 55.1" stroke-width="2" opacity="1"/><path d="M116.5 36.1L122.8 48.5" stroke-width="2" opacity="1"/><path d="M129.6 30.0L138.0 50.3" stroke-width="2" opacity="1"/><path d="M143.1 25.0L147.5 38.3" stroke-width="2" opacity="1"/><path d="M157.0 21.1L160.3 34.7" stroke-width="2" opacity="1"/><path d="M171.2 18.3L173.4 32.1" stroke-width="2" opacity="1"/><path d="M185.6 16.6L186.7 30.5" stroke-width="2" opacity="1"/><path d="M200.0 16.0L200.0 50.0" stroke-width="4" opacity="1"/><path d="M214.4 16.6L213.3 30.5" stroke-width="2" opacity="1"/><path d="M228.8 18.3L226.6 32.1" stroke-width="2" opacity="1"/><path d="M243.0 21.1L239.7 34.7" stroke-width="2" opacity="1"/><path d="M256.9 25.0L252.5 38.3" stroke-width="2" opacity="1"/><path d="M270.4 30.0L262.0 50.3" stroke-width="2" opacity="1"/><path d="M283.5 36.1L277.2 48.5" stroke-width="2" opacity="1"/><path d="M296.1 43.1L288.8 55.1" stroke-width="2" opacity="1"/><path d="M308.2 51.1L299.9 62.5" stroke-width="2" opacity="1"/><path d="M319.5 60.1L310.4 70.7" stroke-width="2" opacity="1"/><path d="M330.1 69.9L306.1 93.9" stroke-width="4" opacity="0.3"/><path d="M339.9 80.5L329.3 89.6" stroke-width="2" opacity="0.3"/><path d="M348.9 91.8L337.5 100.1" stroke-width="2" opacity="0.3"/><path d="M356.9 103.9L344.9 111.2" stroke-width="2" opacity="0.3"/><path d="M363.9 116.5L351.5 122.8" stroke-width="2" opacity="0.3"/><path d="M370.0 129.6L349.7 138.0" stroke-width="2" opacity="0.3"/><path d="M375.0 143.1L361.7 147.5" stroke-width="2" opacity="0.3"/><path d="M378.9 157.0L365.3 160.3" stroke-width="2" opacity="0.3"/><path d="M381.7 171.2L367.9 173.4" stroke-width="2" opacity="0.3"/><path d="M383.4 185.6L369.5 186.7" stroke-width="2" opacity="0.3"/><path d="M384.0 200.0L350.0 200.0" stroke-width="4" opacity="0.3"/><path d="M383.4 214.4L369.5 213.3" stroke-width="2" opacity="0.3"/><path d="M381.7 228.8L367.9 226.6" stroke-width="2" opacity="0.3"/><path d="M378.9 243.0L365.3 239.7" stroke-width="2" opacity="0.3"/><path d="M375.0 256.9L361.7 252.5" stroke-width="2" opacity="0.3"/><path d="M370.0 270.4L349.7 262.0" stroke-width="2" opacity="0.3"/><path d="M363.9 283.5L351.5 277.2" stroke-width="2" opacity="0.3"/><path d="M356.9 296.1L344.9 288.8" stroke-width="2" opacity="0.3"/><path d="M348.9 308.2L337.5 299.9" stroke-width="2" opacity="0.3"/><path d="M339.9 319.5L329.3 310.4" stroke-width="2" opacity="0.3"/><path d="M330.1 330.1L306.1 306.1" stroke-width="4" opacity="0.3"/></svg></div>
             <div class="offer">
               <div class="tag-head">
                 <img class="tag-icon" src="../assets/speedometer-lite-icon.png" width="512" height="512" alt="" />
                 <h2><a href="../speedometer-lite/">Speedometer Lite</a></h2>
               </div>
               <p class="tag-line">Shows your speed on a dial you pick, and records your drives on a map.</p>
-              <p class="was"><span class="sr-only">Regular price</span> <s>$19.99</s> <span class="sticker">You save $18</span></p>
-              <p class="now"><b>$1.99</b> <span><strong>Lifetime Pro</strong> Pay once, no subscription</span></p>
+              <p class="was"><span class="sr-only">Regular price</span> <s>$19.99</s> <span class="save">You save $18</span></p>
+              <p class="now"><b>$1.99</b> <strong>lifetime</strong></p>
+              <p class="once"><b>Pro</b>, pay once, no subscription</p>
               <p class="adds">All fifteen themes and unlimited trips.</p>
               <div class="actions">
-                <a class="giveaway-tag redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6761606601&amp;code=SPEEDO2027"><span class="giveaway-hole" aria-hidden="true"></span>Redeem for $1.99</a>
+                <a class="redeem" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6761606601&amp;code=SPEEDO2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18a9.5 9.5 0 1 1 15.6 0M12 14l4.5-5.5"/></svg>Redeem for $1.99</a>
                 <a class="open" href="https://apps.apple.com/app/id6761606601">Get the app</a>
               </div>
             </div>
-            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/speedometer-lite-main.webp" width="720" height="1565" alt="Speedometer Lite on a drive, with the speed on a dial" decoding="async" /></div></div></div>
+            <div class="peek"><div class="phone"><div class="shots"><img class="is-on" src="../assets/speedometer-lite-main.webp" width="720" height="1565" alt="Speedometer Lite on a drive, with the speed on a dial" /></div></div></div>
           </li>
         </ul>
         <p class="fine">For anyone who hasn't bought that app's Premium or Pro before. Codes are limited, first come, first served. <a href="#terms">Terms</a></p>
