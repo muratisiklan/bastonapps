@@ -103,7 +103,7 @@
       /* Karaoke Mic: warm light on a dark stage; the button is the app's Live pill. */
       .tag--karaoke { --brass-lit: #f0cf94; background: #1a1310; }
       .tag--karaoke .scene { background: radial-gradient(60% 90% at 82% 62%, rgba(224, 160, 78, .42), rgba(224, 160, 78, 0) 70%); }
-      .tag--karaoke .beam { position: absolute; top: -12%; right: 6%; width: 420px; height: 125%; background: linear-gradient(rgba(255, 224, 168, .26), transparent 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(16px); transform: rotate(11deg); transform-origin: 50% 0; }
+      .tag--karaoke .beam { position: absolute; top: -12%; right: 6%; width: 420px; height: 125%; background: conic-gradient(from 180deg at 50% 0, rgba(255, 224, 168, .24), transparent 20deg 340deg, rgba(255, 224, 168, .24)); -webkit-mask: linear-gradient(#000, transparent 82%); mask: linear-gradient(#000, transparent 82%); transform: rotate(11deg); transform-origin: 50% 0; }
       .tag--karaoke .b2 { right: 0; transform: rotate(-13deg); opacity: .6; }
       .tag--karaoke .waves { right: -36px; bottom: -40px; width: 480px; stroke: #e0a04e; stroke-width: 1.5; opacity: .5; }
       .tag--karaoke .was s { color: #e6d8c3; text-decoration-color: #e0a04e; }
@@ -139,6 +139,28 @@
         .tag--karaoke .waves { right: -45px; bottom: -190px; width: 420px; }
         .tag--speedometer .scene { background: radial-gradient(90% 36% at 50% 88%, rgba(34, 211, 238, .26), rgba(34, 211, 238, 0) 75%); }
         .tag--speedometer .gauge { top: auto; right: -45px; bottom: -190px; width: 420px; }
+      }
+
+      /* Motion kept to transform and opacity, so the browser can run it off the
+         main thread: a small swing on wide screens, a short settle on phones. */
+      .tag:hover { box-shadow: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        .js .tag { transform: rotate(-1.6deg); }
+        .js .tag.in { will-change: transform, opacity; animation: swing .95s cubic-bezier(.3, .7, .3, 1) both; }
+        .js .tag.settled { will-change: auto; animation: none; transform: none; }
+        .tag.settled:hover, .tag:hover .tag-icon { animation: none; }
+        @keyframes swing { 0% { opacity: 0; transform: rotate(-1.6deg); } 45% { opacity: 1; transform: rotate(.6deg); } 75% { transform: rotate(-.2deg); } 100% { opacity: 1; transform: none; } }
+        @media (max-width: 860px) {
+          .js .tag { transform: translateY(14px); }
+          .js .tag.in { animation: settle .45s ease-out both; }
+          .js .tag.settled { transform: none; }
+          @keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        }
+        /* The brass follows the scroll in CSS where the browser can do it. */
+        @supports (animation-timeline: scroll()) {
+          .live .shaft-fill { animation: fill linear both; animation-timeline: scroll(root); }
+          @keyframes fill { from { transform: scaleY(var(--f0, 0)); } to { transform: scaleY(var(--f1, 1)); } }
+        }
       }
     </style>
   </head>
@@ -252,9 +274,9 @@
             es.forEach(function (e) {
               if (!e.isIntersecting) return;
               var el = e.target; el.classList.add('in'); seen.unobserve(el);
-              if (el.classList.contains('tag')) setTimeout(function () { el.classList.add('settled'); }, 1700);
+              if (el.classList.contains('tag')) setTimeout(function () { el.classList.add('settled'); }, 1000);
             });
-          }, { threshold: 0.2 });
+          }, { rootMargin: '0px 0px -8% 0px' });
           document.querySelectorAll('.tag, .foot, .creed').forEach(function (el) { seen.observe(el); });
           new IntersectionObserver(function (es) {
             document.querySelector('.topline').classList.toggle('stuck', !es[0].isIntersecting);
@@ -263,11 +285,21 @@
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.classList.add('live');
           var shaft = document.querySelector('.shaft'), fill = document.querySelector('.shaft-fill');
-          var run = function () {
-            var r = shaft.getBoundingClientRect();
-            fill.style.transform = 'scaleY(' + Math.max(0, Math.min(1, (innerHeight / 2 - r.top) / r.height)) + ')';
+          // Measured once and again only when the page's size changes, never per scroll.
+          var css = window.CSS && CSS.supports('animation-timeline: scroll()');
+          var top = 0, height = 1, queued = false;
+          var at = function (y) { return Math.max(0, Math.min(1, (y + innerHeight / 2 - top) / height)); };
+          var draw = function () { queued = false; fill.style.transform = 'scaleY(' + at(scrollY) + ')'; };
+          var measure = function () {
+            top = page.offsetTop + shaft.offsetTop; height = shaft.offsetHeight || 1;
+            if (css) {
+              fill.style.setProperty('--f0', at(0));
+              fill.style.setProperty('--f1', at(root.scrollHeight - innerHeight));
+            } else draw();
           };
-          addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+          if (!css) addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+          if ('ResizeObserver' in window) new ResizeObserver(measure).observe(page);
+          addEventListener('resize', measure); measure();
         }
       })();
     </script>
